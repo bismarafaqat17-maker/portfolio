@@ -10,28 +10,46 @@ body{background:#0f0f0f;color:#fff}
 nav{background:#000;padding:15px;text-align:center;position:sticky;top:0;z-index:100}
 nav button{background:#fff;color:#000;border:none;padding:10px 18px;margin:5px;border-radius:20px;font-weight:bold;cursor:pointer}
 nav button:hover{background:#ffcc00}
-.page{display:none;padding:20px;max-width:800px;margin:auto;min-height:90vh}
+.page{display:none;padding:20px;max-width:800px;margin:auto;min-height:90vh;position:relative;overflow:hidden}
 .page.active{display:block}
-.profile-img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #ffcc00;display:block;margin:20px auto}
-h1,h2{text-align:center;margin:15px 0}
-p.desc{text-align:center;color:#ccc;line-height:1.6;margin:10px 0}
-.boxes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px}
+.profile-img{width:170px;height:170px;border-radius:50%;object-fit:cover;border:4px solid #ffcc00;display:block;margin:20px auto;position:relative;z-index:2}
+h1,h2{text-align:center;margin:15px 0;position:relative;z-index:2}
+p.desc{text-align:center;color:#ccc;line-height:1.6;margin:10px 0;position:relative;z-index:2}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin-top:25px;position:relative;z-index:2}
 .box{background:#1e1e1e;padding:25px;border-radius:15px;text-align:center;cursor:pointer;border:1px solid #333}
 .box:hover{background:#ffcc00;color:#000}
 .box h3{font-size:20px}
-.contact{background:#1e1e1e;padding:20px;border-radius:15px;text-align:center;margin-top:25px}
+.contact{background:#1e1e1e;padding:20px;border-radius:15px;text-align:center;margin-top:25px;position:relative;z-index:2}
 .contact a{color:#ffcc00;text-decoration:none;font-weight:bold}
-.card{background:rgba(0,0,0,0.78);padding:18px;border-radius:15px;margin:15px 0}
+.card{background:rgba(0,0,0,0.78);padding:18px;border-radius:15px;margin:15px 0;position:relative;z-index:2}
 .card a{color:#ffcc00;font-weight:bold;text-decoration:none;font-size:18px}
 .card p{color:#eee;margin-top:8px;line-height:1.5}
-.review{background:#fff;color:#000;padding:15px;border-radius:12px;margin:12px 0}
+.review{background:#fff;color:#000;padding:15px;border-radius:12px;margin:12px 0;position:relative;z-index:2}
 .review b{color:#ff9900}
-#websites{background:linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),url('seo.png');background-size:cover}
-#social{background:linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),url('meta.jpeg');background-size:cover}
-#companies{background:linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),url('meta ads.jpeg');background-size:cover}
-#seo{background:linear-gradient(rgba(0,0,0,0.85),rgba(0,0,0,0.85)),url('seo2.png');background-size:cover}
-.like{animation:float 3s infinite;text-align:center;font-size:20px;margin:5px}
-@keyframes float{0%{transform:translateY(0)}50%{transform:translateY(-10px)}100%{transform:translateY(0)}}
+.page img.main-img{width:100%;border-radius:15px;margin:10px 0;position:relative;z-index:2}
+
+/* HOME BACKGROUND */
+#home{background:linear-gradient(135deg,#000,#333,#ffcc00)}
+
+/* MOTION - WEBSITES - WEBSITE SCROLL HOTI HUI */
+#websites{background:linear-gradient(180deg,#0f2027,#203a43,#2c5364)}
+#websites::before{content:"🌐 www.homehandymanfix.com 🌐 www.asrenovationdxb.com 🌐 www.promastersfix.com 🌐 www.homehandymandxb.com";position:absolute;top:0;left:0;width:100%;font-size:22px;color:rgba(255,255,255,0.15);animation:scrollDown 12s linear infinite;white-space:pre-line;text-align:center}
+@keyframes scrollDown{0%{transform:translateY(-100%)}100%{transform:translateY(100vh)}}
+
+/* MOTION - SOCIAL - INSTAGRAM FACEBOOK TWITTER */
+#social{background:linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045)}
+#social::before{content:"📸 Instagram ❤️ Facebook 🐦 Twitter 👍 Likes 💬 Comments 🔥 Trending";position:absolute;top:20%;left:0;width:100%;font-size:28px;color:rgba(255,255,255,0.25);animation:moveSide 8s linear infinite alternate;text-align:center}
+@keyframes moveSide{0%{transform:translateX(-20px)}100%{transform:translateX(20px)}}
+
+/* MOTION - SEO - GRAPH UPAR JATA HUA */
+#seo{background:linear-gradient(180deg,#134e5e,#71b280,#000)}
+#seo::before{content:"📈 📊 ↗️ ↗️ ↗️ GOOGLE #1 RANKING ↗️ TRAFFIC UP ↗️";position:absolute;bottom:0;left:0;width:100%;font-size:30px;color:rgba(255,255,255,0.2);animation:graphUp 6s ease-in-out infinite alternate;text-align:center}
+@keyframes graphUp{0%{transform:translateY(50px) scale(0.9)}100%{transform:translateY(-50px) scale(1.1)}}
+
+/* MOTION - COMPANIES - LIKES COMMENTS */
+#companies{background:linear-gradient(135deg,#1e3c72,#2a5298,#000)}
+#companies::before{content:"❤️ 1.2k Likes 💬 350 Comments ⭐ 5 Star Review 🔥 New Like ❤️";position:absolute;top:10%;left:0;width:100%;font-size:22px;color:rgba(255,255,255,0.2);animation:floatUp 5s linear infinite}
+@keyframes floatUp{0%{transform:translateY(100vh)}100%{transform:translateY(-100px)}}
 </style>
 </head>
 <body>
@@ -44,19 +62,17 @@ p.desc{text-align:center;color:#ccc;line-height:1.6;margin:10px 0}
 <button onclick="show('seo')">📈 SEO</button>
 </nav>
 
-<!-- HOME PAGE -->
+<!-- ============ 1. HOME PAGE ============ -->
 <div id="home" class="page active">
 <img src="bisma.jpeg" class="profile-img" alt="Bisma Rafaqat">
 <h1>My Portfolio</h1>
 <p class="desc">Hello! I am <b>Bisma Rafaqat</b>. I help businesses grow online with Websites, Social Media, Branding and SEO. I work for Home Handyman, AS Renovation, Pro Masters Fix and BR Digital.</p>
-
 <div class="boxes">
 <div class="box" onclick="show('websites')"><h3>🌐 Websites</h3><p>Click to view all websites</p></div>
 <div class="box" onclick="show('social')"><h3>📱 Social Pages</h3><p>Facebook & Instagram</p></div>
 <div class="box" onclick="show('companies')"><h3>🏢 Companies</h3><p>Our Companies & Reviews</p></div>
 <div class="box" onclick="show('seo')"><h3>📈 SEO</h3><p>SEO Results & Visibility</p></div>
 </div>
-
 <div class="contact">
 <h3>📞 Contact</h3>
 <p>WhatsApp / Call: <a href="tel:03265812789">03265812789</a></p>
@@ -66,18 +82,20 @@ p.desc{text-align:center;color:#ccc;line-height:1.6;margin:10px 0}
 </div>
 </div>
 
-<!-- WEBSITES PAGE -->
+<!-- ============ 2. WEBSITES PAGE ============ -->
 <div id="websites" class="page">
 <h1>🌐 Our Websites</h1>
+<p class="desc">Background me Website scroll hoti hui nazar aayegi</p>
 <div class="card"><a href="https://homehandymanfix.com/" target="_blank">1. Home Handyman Fix</a><p>Handyman services in Dubai - Plumbing, Electrical, AC, Carpentry and Home Repairs.</p></div>
 <div class="card"><a href="https://homehandymandxb.com/" target="_blank">2. Home Handyman DXB</a><p>DXB based handyman company website with services, booking and contact details.</p></div>
 <div class="card"><a href="https://asrenovationdxb.com/" target="_blank">3. AS Renovation DXB</a><p>Renovation, Villa Renovation, Kitchen, Bathroom and Interior Renovation in Dubai.</p></div>
 <div class="card"><a href="https://promastersfix.com/" target="_blank">4. Pro Masters Fix</a><p>Professional maintenance and repair services website.</p></div>
 </div>
 
-<!-- SOCIAL PAGE -->
+<!-- ============ 3. SOCIAL PAGES ============ -->
 <div id="social" class="page">
 <h1>📱 Social Pages</h1>
+<p class="desc">Hamare tamam Social Media Pages</p>
 <div class="card"><a href="https://www.instagram.com/shabirmuhammadarslan/" target="_blank">Instagram - @shabirmuhammadarslan</a><p>Personal Portfolio & Work Updates</p></div>
 <div class="card"><a href="https://www.instagram.com/asrenovationdxb" target="_blank">Instagram - @asrenovationdxb</a><p>Renovation Work Photos & Reels</p></div>
 <div class="card"><a href="https://www.instagram.com/imapctiqagency" target="_blank">Instagram - @imapctiqagency</a><p>Digital Marketing Agency</p></div>
@@ -86,27 +104,32 @@ p.desc{text-align:center;color:#ccc;line-height:1.6;margin:10px 0}
 <div class="card"><a href="https://www.facebook.com/profile.php?id=61587119474274" target="_blank">Facebook - Profile 61587119474274</a><p>Official Facebook Profile</p></div>
 </div>
 
-<!-- COMPANIES PAGE -->
+<!-- ============ 4. COMPANIES PAGE - 1 IMAGE + REVIEW ============ -->
 <div id="companies" class="page">
 <h1>🏢 Our Companies</h1>
-<div class="like">❤️ 1.2k Likes &nbsp; 💬 350 Comments &nbsp; 🔥 Trending</div>
-<div class="like">❤️ New Like... &nbsp; 💬 Amazing Work!... &nbsp; ⭐ 5 Star Review</div>
-<img src="gogle ads.png" style="width:100%;border-radius:15px;margin:10px 0">
+<img src="gogle ads.png" class="main-img">
+<div class="review"><b>⭐⭐⭐⭐⭐ Google Ads Review</b><br>Google Ads se hamari bookings double ho gayi. Best results!</div>
+<img src="meta ads.jpeg" class="main-img">
+<div class="review"><b>⭐⭐⭐⭐⭐ Meta Ads Review</b><br>Meta Ads se hamein bohat achay clients milay. Thank you!</div>
+<img src="meta.jpeg" class="main-img">
+<div class="review"><b>⭐⭐⭐⭐⭐ Meta Review</b><br>Professional team, time par kaam complete kiya. Highly Recommended!</div>
 <div class="card"><h2>AS Renovation DXB</h2><p>Renovation & Interior Company in Dubai</p></div>
-<div class="review"><b>⭐⭐⭐⭐⭐ Ahmed K. - Dubai</b><br>Bohat acha kaam kiya, villa renovation bilkul perfect hui. Highly Recommended!</div>
+<div class="review"><b>⭐⭐⭐⭐⭐ Ahmed K. - Dubai</b><br>Bohat acha kaam kiya, villa renovation bilkul perfect hui.</div>
 <div class="review"><b>⭐⭐⭐⭐⭐ Sara M. - Dubai</b><br>Professional team, time par kaam complete kiya. Thank you!</div>
-<div class="card"><h2>Home Handyman DXB</h2><p>Handyman & Maintenance Company</p></div>
-<div class="review"><b>⭐⭐⭐⭐⭐ John D. - Dubai</b><br>Best handyman service, plumbing aur AC ka kaam bohat safai se kiya.</div>
 </div>
 
-<!-- SEO PAGE -->
+<!-- ============ 5. SEO PAGE - 1 IMAGE + REVIEW ============ -->
 <div id="seo" class="page">
 <h1>📈 SEO Results</h1>
-<img src="seo 1.webp" style="width:100%;border-radius:15px;margin:10px 0">
-<div class="card"><h2>✅ Google Ranking #1</h2><p>Home Handyman Fix - Dubai me Top Ranking</p><p>📊 Visibility: 95% Increased | 👁️ Traffic: 300% Increased</p></div>
-<div class="card"><h2>✅ SEO Visibility</h2><p>AS Renovation DXB - 1st Page on Google</p><p>📈 Keywords Ranked: 120+ | 🔍 Monthly Clicks: 5000+</p></div>
-<div class="review"><b>⭐⭐⭐⭐⭐ Client Review - SEO</b><br>SEO ke baad hamari calls 3 guna barh gayi. Best SEO work!</div>
-<div class="review"><b>⭐⭐⭐⭐⭐ Client Review - BR Digital</b><br>BR Digital ne hamari website ko Google par top par pahuncha diya.</div>
+<p class="desc">Google par hamari Websites Top par Rank karti hain</p>
+<img src="seo.png" class="main-img">
+<div class="review"><b>⭐⭐⭐⭐⭐ Client Review - SEO 1</b><br>SEO ke baad hamari website Google par #1 par aa gayi. Calls 3 guna barh gayi!</div>
+<img src="seo2.png" class="main-img">
+<div class="review"><b>⭐⭐⭐⭐⭐ Client Review - SEO 2</b><br>AS Renovation DXB ki visibility 95% barh gayi. Best SEO work!</div>
+<img src="seo 1.webp" class="main-img">
+<div class="review"><b>⭐⭐⭐⭐⭐ Client Review - SEO 3</b><br>BR Digital ne hamari website ko top par pahuncha diya. Highly Recommended!</div>
+<img src="seobaility.webp" class="main-img">
+<div class="card"><h2>✅ SEO Visibility - 120+ Keywords Ranked</h2><p>📈 Monthly Clicks: 5000+ | 👁️ Traffic: 300% Increased | 📊 Visibility: 95% Increased</p></div>
 </div>
 
 <script>
